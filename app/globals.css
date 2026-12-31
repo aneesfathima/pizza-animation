@@ -24,3 +24,73 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #100b08;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 91, 0, 0.16) 0%,
+    rgba(255, 91, 0, 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.pizza-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 102, 0, 0.2) 0%,
+    rgba(255, 75, 0, 0.07) 45%,
+    transparent 70%
+  );
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.pizza-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  will-change: transform;
+}
+
+.ingredient {
+  z-index: 2;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+::selection {
+  background: #f97316;
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .hero-glow,
+  .pizza-glow {
+    width: 350px;
+    height: 350px;
+  }
+}
